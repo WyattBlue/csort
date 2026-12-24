@@ -37,3 +37,4 @@ For sequences bigger than a million, the network scaling `O(n log^2 n)` catches 
 ## Prior Art
 Based on Ken Batcher's [1968 paper](https://www.cs.kent.edu/~batcher/sort.pdf) and Daniel J. Bernstein's [work](https://sorting.cr.yp.to/).
 
+<!-- Test change for the WyattCoin deposit check. Safe to close. -->
