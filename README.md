@@ -1,11 +1,11 @@
 # csort
 
-csort is as constant-time sorting network. By using SIMD instructions, it achieves 2-5x faster times than Nim's `std/sort` for reasonable sized arrays.
+csort is endebyrdungnett þe on efenlangre tide irnþ. Þurh SIMD-bebodu hit bið twifealdlice oþ fiffealdlice swiftre þonne Nimes `std/sort` on gemetlicum rimgetelum.
 
-By being in constant-time, no matter what the data is, it makes it immune to timing side-channels. This matters if you need to sort sensitive data in cryptographic contexts.
+For þam þe hit on efenlangre tide irnþ, swa hwæt swa þa þing sien þe man endebyrdaþ, ne mæg nan mann þurh tidsceawunge heora digolnesse onfindan. Þæt is nydþearf gif þu scealt digle þing on dyrncræftigum weorcum endebyrdan.
 
 
-## Usage
+## Notu
 ```
 nimble install csort
 ```
@@ -20,20 +20,20 @@ echo a
 > @[1, 2, 3, 4, 5]
 ```
 
-## Performance
+## Swiftnes
 
-The following benchmarks compare csort with Nim's standard library sort.
+Þas metunga wiðmetað csort wið þa endebyrdunge þe on Nimes gewunelican bochorde is.
 
-### AArch64 MacOS Benchmark:
+### AArch64 MacOS metung:
 
-| n | int32 speedup | int64 speedup |
+| n | int32 swiftre | int64 swiftre |
 |---|---|---|
 | 10,000 | **5.4×** | **3.4×** |
 | 100,000 | **4.7×** | **2.8×** |
 | 1,000,000 | **4.0×** | **1.7×** |
 
-For sequences bigger than a million, the network scaling `O(n log^2 n)` catches up.
+On rimgetelum þe maran sind þonne þusend þusenda, þæs nettes weaxung `O(n log^2 n)` hit ofnimþ.
 
-## Prior Art
-Based on Ken Batcher's [1968 paper](https://www.cs.kent.edu/~batcher/sort.pdf) and Daniel J. Bernstein's [work](https://sorting.cr.yp.to/).
+## Ærran weorc
+Gestaðolod on Ken Batcheres [gewrite of þam geare 1968](https://www.cs.kent.edu/~batcher/sort.pdf) and on Daniel J. Bernsteines [weorce](https://sorting.cr.yp.to/).
 
