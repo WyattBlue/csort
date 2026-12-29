@@ -1,4 +1,7 @@
 import std/[random, strformat]
+# Expected values must come from the standard library, never from csort itself.
+# Importing nil forces the `algorithm.` prefix, so the two can't be mixed up.
+from std/algorithm import nil
 import csort
 
 randomize(42)
@@ -50,21 +53,21 @@ block: # duplicates
   var a = @[3'i32, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]
   csort.sort(a)
   var expected = @[3'i32, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]
-  expected.sort()
+  algorithm.sort(expected)
   check("duplicates", a == expected)
 
 block: # negatives
   var a = @[-5'i32, 3, -1, 0, -100, 42, 7]
   csort.sort(a)
   var expected = @[-5'i32, 3, -1, 0, -100, 42, 7]
-  expected.sort()
+  algorithm.sort(expected)
   check("negatives", a == expected)
 
 block: # min/max values
   var a = @[high(int32), low(int32), 0'i32, 1, -1]
   csort.sort(a)
   var expected = @[high(int32), low(int32), 0'i32, 1, -1]
-  expected.sort()
+  algorithm.sort(expected)
   check("min/max int32", a == expected)
 
 # Random lengths from 2 to 1000
@@ -73,7 +76,7 @@ for n in 2 .. 1000:
   for i in 0 ..< n:
     a[i] = rand(-1_000_000'i32 .. 1_000_000'i32)
   var expected = a
-  expected.sort()
+  algorithm.sort(expected)
   csort.sort(a)
   check(&"random n={n}", a == expected)
 
@@ -111,7 +114,7 @@ block:
   var a = @[high(int64), low(int64), 0'i64, 1, -1]
   csort.sort(a)
   var expected = @[high(int64), low(int64), 0'i64, 1, -1]
-  expected.sort()
+  algorithm.sort(expected)
   check("min/max int64", a == expected)
 
 for n in 2 .. 1000:
@@ -119,7 +122,7 @@ for n in 2 .. 1000:
   for i in 0 ..< n:
     a[i] = rand(-1_000_000_000_000'i64 .. 1_000_000_000_000'i64)
   var expected = a
-  expected.sort()
+  algorithm.sort(expected)
   csort.sort(a)
   check(&"random n={n}", a == expected)
 
@@ -173,7 +176,7 @@ for n in 2 .. 1000:
   for i in 0 ..< n:
     a[i] = rand(-1_000_000 .. 1_000_000)
   var expected = a
-  expected.sort()
+  algorithm.sort(expected)
   csort.sort(a)
   check(&"random n={n}", a == expected)
 
@@ -193,7 +196,7 @@ for n in [10_000, 50_000, 100_000, 123_456]:
     for i in 0 ..< n:
       a[i] = rand(-1_000_000'i32 .. 1_000_000'i32)
     var expected = a
-    expected.sort()
+    algorithm.sort(expected)
     csort.sort(a)
     check(&"int32 n={n}", a == expected)
 
@@ -202,7 +205,7 @@ for n in [10_000, 50_000, 100_000, 123_456]:
     for i in 0 ..< n:
       a[i] = rand(-1_000_000_000_000'i64 .. 1_000_000_000_000'i64)
     var expected = a
-    expected.sort()
+    algorithm.sort(expected)
     csort.sort(a)
     check(&"int64 n={n}", a == expected)
 
@@ -250,7 +253,7 @@ block: # negatives
   var a = @[-5.0'f32, 3.0, -1.0, 0.0, -100.0, 42.0, 7.0]
   csort.sort(a)
   var expected = @[-5.0'f32, 3.0, -1.0, 0.0, -100.0, 42.0, 7.0]
-  expected.sort()
+  algorithm.sort(expected)
   check("negatives", a == expected)
 
 block: # infinities sort at the ends
@@ -273,7 +276,7 @@ for n in 2 .. 1000:
   for i in 0 ..< n:
     a[i] = float32(rand(-1_000.0 .. 1_000.0))
   var expected = a
-  expected.sort()
+  algorithm.sort(expected)
   csort.sort(a)
   check(&"random n={n}", a == expected)
 
@@ -316,7 +319,7 @@ block: # negatives
   var a = @[-5.0, 3.0, -1.0, 0.0, -100.0, 42.0, 7.0]
   csort.sort(a)
   var expected = @[-5.0, 3.0, -1.0, 0.0, -100.0, 42.0, 7.0]
-  expected.sort()
+  algorithm.sort(expected)
   check("negatives", a == expected)
 
 block: # infinities sort at the ends
@@ -339,7 +342,7 @@ for n in 2 .. 1000:
   for i in 0 ..< n:
     a[i] = rand(-1_000.0 .. 1_000.0)
   var expected = a
-  expected.sort()
+  algorithm.sort(expected)
   csort.sort(a)
   check(&"random n={n}", a == expected)
 
@@ -383,7 +386,7 @@ for n in 2 .. 1000:
   for i in 0 ..< n:
     a[i] = uint32(rand(0 .. 2_000_000))
   var expected = a
-  expected.sort()
+  algorithm.sort(expected)
   csort.sort(a)
   check(&"random n={n}", a == expected)
 
@@ -427,7 +430,7 @@ for n in 2 .. 1000:
   for i in 0 ..< n:
     a[i] = uint64(rand(0'i64 .. 2_000_000_000_000'i64))
   var expected = a
-  expected.sort()
+  algorithm.sort(expected)
   csort.sort(a)
   check(&"random n={n}", a == expected)
 
@@ -471,7 +474,7 @@ for n in 2 .. 1000:
   for i in 0 ..< n:
     a[i] = uint(rand(0 .. 1_000_000))
   var expected = a
-  expected.sort()
+  algorithm.sort(expected)
   csort.sort(a)
   check(&"random n={n}", a == expected)
 
@@ -484,3 +487,6 @@ let totalTests = p32 + f32 + p64 + f64 + pInt + fInt + pLarge + fLarge + pF32 + 
 let totalPass  = p32 + p64 + pInt + pLarge + pF32 + pF64 + pU32 + pU64 + pUInt
 let totalFail  = f32 + f64 + fInt + fLarge + fF32 + fF64 + fU32 + fU64 + fUInt
 echo &"\nTotal: {totalPass} passed, {totalFail} failed out of {totalTests}"
+
+if totalFail > 0:
+  quit(QuitFailure)
