@@ -26,15 +26,25 @@ jobs:
           - os: windows-11-arm
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
-      - name: Install Homebrew
-        if: runner.os == 'Linux'
-        run: |
-          /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-          echo "/home/linuxbrew/.linuxbrew/bin" >> $GITHUB_PATH
-      - name: Nim (Homebrew)
+        uses: actions/checkout@v7
+      - name: Nim (prebuilt)
         if: runner.os != 'Windows'
-        run: brew install nim
+        shell: bash
+        env:
+          NIM_BRANCH: version-2-4
+        run: |
+          case "$RUNNER_OS-$RUNNER_ARCH" in
+            macOS-ARM64) target=macosx_arm64 ;;
+            macOS-X64)   target=macosx_x64 ;;
+            Linux-ARM64) target=linux_arm64 ;;
+            Linux-X64)   target=linux_x64 ;;
+            *) echo "no prebuilt Nim for $RUNNER_OS-$RUNNER_ARCH"; exit 1 ;;
+          esac
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/nim.tar.xz" \
+            "https://github.com/nim-lang/nightlies/releases/download/latest-$NIM_BRANCH/$target.tar.xz"
+          mkdir "$RUNNER_TEMP/nim"
+          tar -xf "$RUNNER_TEMP/nim.tar.xz" -C "$RUNNER_TEMP/nim" --strip-components=1
+          echo "$RUNNER_TEMP/nim/bin" >> "$GITHUB_PATH"
       - name: Nim
         if: runner.os == 'Windows'
         uses: jiro4989/setup-nim-action@v2
